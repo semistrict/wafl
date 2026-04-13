@@ -1,0 +1,30 @@
+[package]
+name = "wafl"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "wafl"
+path = "src/bin/wafl.rs"
+
+[dependencies]
+anyhow = "1.0.102"
+clap = { version = "4.6.0", features = ["derive"] }
+walrus = { path = "/Users/ramon/src/walrus-fork" }
+
+[dev-dependencies]
+criterion = { version = "0.8.2", features = ["html_reports"] }
+wasi-common = { version = "43.0.1", features = ["sync"] }
+wasm-encoder = "0.246.2"
+wasmparser = "0.246.2"
+wasmprinter = "0.246.2"
+wasmtime = "43.0.1"
+wat = "1.246.2"
+
+[[bench]]
+name = "barrier"
+harness = false
+
+[[bench]]
+name = "dump_asm"
+harness = false
